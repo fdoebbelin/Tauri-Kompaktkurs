@@ -174,7 +174,7 @@ Worktrees liegen unter `demo/` und sind in `.gitignore` ausgeschlossen. `--detac
 - **K6-Beispiel:** Im Leitfaden steht `await speichern()` in einem nicht-`async`-Klick-Handler. Die Referenz verwendet `async function ()` als Handler; `async`/`await` sind im Anhang ohnehin als Rezept erlaubt.
 - **Anhänge:** „Befehlskarte" und „Sprachumfang JavaScript" haben noch `status: draft`. Sie sollten vor Kursbeginn auf `active` gesetzt und gedruckt werden.
 - **K7 vorab prüfen:** Der Flatpak-Bau wird einmalig auf dem Host durchgezogen, bevor er im Kurs vorgeführt wird.
-- **Weißes Fenster:** `WEBKIT_DISABLE_DMABUF_RENDERER` ist im Container noch nicht dauerhaft gesetzt; das gehört zur Vorbereitung der drei Geräte.
+- **Fensterprüfung K0:** `cargo tauri dev` zeigt auf diesem Gerät das korrekte Fenster, kein weißes Fenster. `WEBKIT_DISABLE_DMABUF_RENDERER` ist hier nicht dauerhaft gesetzt; das Setting bleibt eine Aufgabe der Vorbereitung der drei Geräte (siehe Anhang), nicht der App-Entwicklung.
 - **Aus dem Kurskonzept offen:** drei vorbereitete Container, Zwischenstände, ausgedruckte Befehlskarte, ausreichend große Bildschirme und die Frage, ob die Teilnehmenden ihre Geräte behalten.
 
 ## Verknüpfung
