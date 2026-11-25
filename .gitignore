@@ -1,0 +1,12 @@
+# Rust-Build
+src-tauri/target/
+src-tauri/gen/
+
+# Flatpak-Bau (K7)
+repo/
+build-dir/
+.flatpak-builder/
+*.flatpak
+
+# Demo-Worktrees
+demo/

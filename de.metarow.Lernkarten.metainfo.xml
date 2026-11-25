@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.metarow.Lernkarten</id>
+  <name>Lernkarten</name>
+  <summary>Karteikarten zum Lernen</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>Karten mit Frage und Antwort anlegen, durchblättern, umdrehen und löschen.
+    Entstanden im Kompaktkurs „Vom Web zur Desktop-App“.</p>
+  </description>
+  <launchable type="desktop-id">de.metarow.Lernkarten.desktop</launchable>
+  <releases>
+    <release version="0.1.0" date="2026-10-21"/>
+  </releases>
+</component>

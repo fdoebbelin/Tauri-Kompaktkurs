@@ -1,0 +1,21 @@
+[package]
+name = "lernkarten"
+version = "0.1.0"
+description = "Lernkarten – Kompaktkurs Tauri"
+authors = ["MetaRow Software UG"]
+license = "MIT"
+edition = "2021"
+
+# Binärname festschreiben. Desktop-Datei (Exec=) und Flatpak-Manifest (command:)
+# erwarten "lernkarten". Siehe Leitfaden, Abschnitt 13.
+[[bin]]
+name = "lernkarten"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
