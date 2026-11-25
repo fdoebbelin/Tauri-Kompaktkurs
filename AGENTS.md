@@ -5,6 +5,7 @@
 
 ## Inhaltsübersicht
 
+- Aktueller Stand
 - Ziel und Rahmen
 - Grundregeln
 - Schritt 0: Werkzeug und Dokumentation
@@ -13,6 +14,25 @@
 - Demonstrationsstände
 - Offene Punkte und Abweichungen
 - Verknüpfung
+
+## Aktueller Stand
+
+> Zuletzt aktualisiert: 2026-11-25 · Nächster Schritt: K2 – CSS, Flexbox und `#knopf-leiste` als elfte `id`
+
+| Modul | Status | Commit | Tag | Verifikation |
+|---|---|---|---|---|
+| K0 | erledigt | `d694123` | `stand-k0` | `cargo tauri dev` zeigt das korrekte Fenster |
+| K1 | erledigt | `768d550` | `stand-k1` | `cargo check` grün, zehn `id`s statisch geprüft |
+| K2 | offen | – | – | – |
+| K3 | offen | – | – | – |
+| K4 | offen | – | – | – |
+| K5 | offen | – | – | – |
+| K6 | offen | – | – | – |
+| K7 | offen | – | – | – |
+
+Schritt 0 (Werkzeug und Dokumentation): `7e0c3ae`, `59571a0`, `00a50f1`. Demo-Worktrees sind geschlossen, `git status` ist sauber.
+
+**Beim Session-Start:** `AGENTS.md` wird automatisch gelesen; zusätzlich `git status --short` und `nu demo.nu list` prüfen. **Beim Session-Ende:** diese Tabelle im selben Commit wie der Modulstand aktualisieren.
 
 ## Ziel und Rahmen
 
