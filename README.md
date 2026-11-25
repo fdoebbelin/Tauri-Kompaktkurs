@@ -18,24 +18,27 @@ cargo tauri dev
 | `src/style.css` | wie es aussieht |
 | `src/app.js` | was passiert |
 
-`src-tauri/` enthält den vorbereiteten Programmkern. Er bleibt bis M07 unverändert und wird ab **M08** um einen eigenen Command erweitert. Die Dateien `de.metarow.Lernkarten.*` bleiben bis M11 im Kern unverändert.
+`src-tauri/` enthält den vorbereiteten Programmkern. Er bleibt im gesamten Kurs unverändert und wird in K5 nur gemeinsam gelesen. Die Dateien `de.metarow.Lernkarten.*` bleiben bis K7 unverändert; in K7 wird allein der Anzeigename in der `.desktop`-Datei angepasst.
 
-## Demonstrationsstände
+## Fahrplan und Demonstrationsstände
 
-Der gemeinsame Fahrplan liegt in [`AGENTS.md`](AGENTS.md). Jeder Modulabschluss wird als annotierter Tag `stand-m00` … `stand-m13` festgehalten; `stand-k0` ist die historische Vorstufe.
+Der verbindliche Fahrplan mit den Modulen K0–K7 liegt in [`AGENTS.md`](AGENTS.md). Jeder Modulabschluss wird als annotierter Tag `stand-k0` … `stand-k7` festgehalten.
+
+`demo.nu` und `doc/Demo-States.md` werden im ersten Umsetzungsschritt angelegt (siehe `AGENTS.md`). Danach:
 
 ```nu
 nu demo.nu list            # alle Stände anzeigen
-nu demo.nu open m05        # Worktree demo/m05 anlegen
-nu demo.nu run m05         # Stand im Tauri-Fenster starten
-nu demo.nu verify m05      # cargo check + vorhandene Tests
-nu demo.nu close m05       # Worktree wieder entfernen
+nu demo.nu open k4         # Worktree demo/k4 anlegen
+nu demo.nu run k4          # Stand im Tauri-Fenster starten
+nu demo.nu verify k4       # cargo check + statische Prüfungen
+nu demo.nu close k4        # Worktree wieder entfernen
+nu demo.nu data seed k4    # zwei Beispielkarten anlegen
 ```
 
-Welche Stände es gibt und was jeweils gezeigt wird, steht in [`doc/Demo-States.md`](doc/Demo-States.md).
+Die Stände werden als Git-Worktrees unter `demo/` geöffnet und mit eigenem `XDG_DATA_HOME` gestartet, damit Demo-Daten die Teilnehmerdaten nicht überschreiben. Welche Stände es gibt und was jeweils gezeigt wird, steht in [`doc/Demo-States.md`](doc/Demo-States.md).
 
 ## Hinweise
 
 - Die App läuft direkt aus `src/`. Es gibt **kein** Vue, Vite oder Node-Build.
-- Alle Entwicklungsbefehle laufen in Nushell im Container `tauri-dev`. Der Host bleibt unverändert.
-- Die Abweichungen vom Kurskonzept sind in [`doc/Abweichungen-vom-Kurskonzept.md`](doc/Abweichungen-vom-Kurskonzept.md) begründet.
+- Alle Entwicklungsbefehle laufen in Nushell im Container `tauri-dev`. Der Flatpak-Bau in K7 läuft auf dem Host.
+- Das verbindliche Kurskonzept ist [`doc/00 Kompaktkurs Tauri Grundlagen.md`](<doc/00 Kompaktkurs Tauri Grundlagen.md>); Abweichungen und offene Punkte stehen in `AGENTS.md`.

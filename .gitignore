@@ -10,3 +10,6 @@ build-dir/
 
 # Demo-Worktrees
 demo/
+
+# Gemeinsames Zielverzeichnis für Demo-Worktrees
+.cargo-target/

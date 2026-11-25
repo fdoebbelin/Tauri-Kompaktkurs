@@ -28,6 +28,8 @@ modules:
         path: .
         skip:
           - src-tauri/target
+          - .cargo-target
+          - demo
           - repo
           - build-dir
           - .flatpak-builder
