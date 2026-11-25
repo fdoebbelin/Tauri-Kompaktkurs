@@ -8,6 +8,23 @@
   <body>
     <h1>Lernkarten</h1>
 
+    <div id="eingabe">
+      <h2>Neue Karte</h2>
+      <input id="frage-feld" type="text" placeholder="Frage" />
+      <textarea id="antwort-feld" placeholder="Antwort"></textarea>
+      <button id="knopf-neu">Karte anlegen</button>
+    </div>
+
+    <div id="anzeige">
+      <p id="karte-frage">Noch keine Karte</p>
+      <p id="karte-antwort"></p>
+      <button id="knopf-umdrehen" class="knopf-anzeige">Umdrehen</button>
+      <button id="knopf-weiter" class="knopf-anzeige">Nächste</button>
+    </div>
+
+    <h2>Alle Karten</h2>
+    <ul id="karten-liste"></ul>
+
     <script src="app.js"></script>
   </body>
 </html>
