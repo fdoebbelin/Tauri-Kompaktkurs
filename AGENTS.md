@@ -116,7 +116,7 @@ Bevor der erste Modul-Tag gesetzt wird:
 Ein Modul ist fertig, wenn **alle** Punkte zutreffen:
 
 - [ ] Die Änderungen betreffen nur die für das Modul vorgesehenen Dateien.
-- [ ] `cargo check` im Container ist grün.
+- [ ] `cargo check --manifest-path src-tauri/Cargo.toml` im Container ist grün.
 - [ ] `cargo tauri dev` gestartet und das Ergebnis im Fenster (oder in K3 in der Konsole) geprüft.
 - [ ] Die Checkliste „Stand am Ende des Moduls" des jeweiligen Leitfadens ist erfüllt.
 - [ ] Ein Commit mit aussagekräftiger Nachricht existiert.
@@ -174,6 +174,7 @@ Worktrees liegen unter `demo/` und sind in `.gitignore` ausgeschlossen. `--detac
 - **K6-Beispiel:** Im Leitfaden steht `await speichern()` in einem nicht-`async`-Klick-Handler. Die Referenz verwendet `async function ()` als Handler; `async`/`await` sind im Anhang ohnehin als Rezept erlaubt.
 - **Anhänge:** „Befehlskarte" und „Sprachumfang JavaScript" haben noch `status: draft`. Sie sollten vor Kursbeginn auf `active` gesetzt und gedruckt werden.
 - **K7 vorab prüfen:** Der Flatpak-Bau wird einmalig auf dem Host durchgezogen, bevor er im Kurs vorgeführt wird.
+- **Weißes Fenster:** `WEBKIT_DISABLE_DMABUF_RENDERER` ist im Container noch nicht dauerhaft gesetzt; das gehört zur Vorbereitung der drei Geräte.
 - **Aus dem Kurskonzept offen:** drei vorbereitete Container, Zwischenstände, ausgedruckte Befehlskarte, ausreichend große Bildschirme und die Frage, ob die Teilnehmenden ihre Geräte behalten.
 
 ## Verknüpfung

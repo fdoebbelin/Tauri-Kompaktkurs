@@ -140,7 +140,7 @@ def prüfe [stand: string] {
   print "Statische Prüfung OK; cargo check läuft."
   with-env { CARGO_TARGET_DIR: $"($wurzel)/.cargo-target" } {
     cd $ziel
-    ^cargo check
+    ^cargo check --manifest-path src-tauri/Cargo.toml
   }
 }
 
