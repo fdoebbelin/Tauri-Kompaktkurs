@@ -10,6 +10,14 @@ cd ~/Projekte/lernkarten
 cargo tauri dev
 ```
 
+## Prüfen
+
+```nu
+cargo check --manifest-path src-tauri/Cargo.toml
+```
+
+`Cargo.toml` liegt in `src-tauri/`; ein nacktes `cargo check` im Wurzelverzeichnis findet es nicht. `nu demo.nu verify k<n>` verwendet bereits den richtigen Pfad. `cargo tauri dev` dagegen läuft aus dem Wurzelverzeichnis.
+
 ## Die drei Dateien, an denen Sie arbeiten
 
 | Datei | Zuständig für |
