@@ -32,7 +32,7 @@ cargo check --manifest-path src-tauri/Cargo.toml
 
 Der verbindliche Fahrplan mit den Modulen K0–K7 liegt in [`AGENTS.md`](AGENTS.md). Jeder Modulabschluss wird als annotierter Tag `stand-k0` … `stand-k7` festgehalten.
 
-`demo.nu` und `doc/Demo-States.md` werden im ersten Umsetzungsschritt angelegt (siehe `AGENTS.md`). Danach:
+Für die Kursleitung gibt es `demo.nu` und `doc/Demo-States.md`:
 
 ```nu
 nu demo.nu list            # alle Stände anzeigen
@@ -43,7 +43,7 @@ nu demo.nu close k4        # Worktree wieder entfernen
 nu demo.nu data seed k4    # zwei Beispielkarten anlegen
 ```
 
-Die Stände werden als Git-Worktrees unter `demo/` geöffnet und mit eigenem `XDG_DATA_HOME` gestartet, damit Demo-Daten die Teilnehmerdaten nicht überschreiben. Welche Stände es gibt und was jeweils gezeigt wird, steht in [`doc/Demo-States.md`](doc/Demo-States.md).
+Die Stände werden als Git-Worktrees unter `demo/` geöffnet und mit eigenem `XDG_DATA_HOME` gestartet, damit Demo-Daten die Teilnehmerdaten nicht überschreiben. Hauptstand und Worktrees teilen sich über `.cargo/config.toml` das Build-Verzeichnis `.cargo-target/`; die Bibliotheken werden dadurch nur einmal übersetzt. Welche Stände es gibt und was jeweils gezeigt wird, steht in [`doc/Demo-States.md`](doc/Demo-States.md).
 
 ## Hinweise
 

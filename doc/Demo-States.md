@@ -34,7 +34,7 @@ nu demo.nu close k4        # Worktree schließen
 nu demo.nu close k4 --force # auch bei Änderungen im Worktree
 ```
 
-Die Worktrees liegen unter `demo/` und sind in `.gitignore` ausgeschlossen. `--detach` verhindert Commits aus einem Demo-Worktree. `run` setzt `XDG_DATA_HOME` auf `$HOME/.local/share/lernkarten-demo/<stand>` und `CARGO_TARGET_DIR` auf `.cargo-target` im Projekt: Demo-Daten bleiben von den Teilnehmerdaten getrennt, und die Worktrees teilen sich den Kompilierzwischenspeicher.
+Die Worktrees liegen unter `demo/` und sind in `.gitignore` ausgeschlossen. `--detach` verhindert Commits aus einem Demo-Worktree. `run` setzt `XDG_DATA_HOME` auf `$HOME/.local/share/lernkarten-demo/<stand>` Demo-Daten bleiben so von den Teilnehmerdaten getrennt. Das Build-Verzeichnis legt `.cargo/config.toml` für Hauptstand und alle Worktrees gemeinsam auf `.cargo-target/`; Bibliotheken werden nur einmal übersetzt, beim Wechsel des Stands baut Cargo nur das Crate `lernkarten` neu.
 
 ```nu
 nu demo.nu data seed k5    # zwei Beispielkarten anlegen

@@ -30,7 +30,9 @@
 | K6 | offen | – | – | – |
 | K7 | offen | – | – | – |
 
-Schritt 0 (Werkzeug und Dokumentation): `7e0c3ae`, `59571a0`, `00a50f1`. Demo-Worktrees sind geschlossen, `git status` ist sauber.
+Schritt 0 (Werkzeug und Dokumentation): `7e0c3ae`, `59571a0`, `00a50f1`; Aufräumen nach dem Merge der Kursunterlagen und gemeinsames Build-Verzeichnis: siehe Commit „Aufräumen nach Merge“. Demo-Worktrees sind geschlossen (`git worktree list` zeigt nur den Hauptstand), `git status` ist sauber.
+
+Die Referenz liegt auf dem Gerät der Kursleitung unter `~/Projekte/Tauri-Kompaktkurs`; die Kursunterlagen nennen für die Teilnehmenden bewusst `~/Projekte/lernkarten`. Kursunterlagen liegen ausschließlich unter `doc/`.
 
 **Beim Session-Start:** `AGENTS.md` wird automatisch gelesen; zusätzlich `git status --short` und `nu demo.nu list` prüfen. **Beim Session-Ende:** diese Tabelle im selben Commit wie der Modulstand aktualisieren.
 
@@ -60,7 +62,8 @@ Bevor der erste Modul-Tag gesetzt wird:
 - `demo.nu` im Projektwurzelverzeichnis anlegen (Befehle siehe [Demonstrationsstände](#demonstrationsstände)).
 - `doc/Demo-States.md` mit der Tabelle der Stände anlegen.
 - `.gitignore` um `.cargo-target/` ergänzen.
-- `de.metarow.Lernkarten.yml` in der `sources`-Liste um `demo` und `.cargo-target` ergänzen, damit Bau-Artefakte und Worktrees nicht in den Flatpak-Baucontext gelangen.
+- `.cargo/config.toml` mit `build.target-dir = ".cargo-target"` anlegen, damit Hauptstand und Worktrees ein Build-Verzeichnis teilen.
+- `de.metarow.Lernkarten.yml` in der `sources`-Liste um `demo`, `.cargo-target` und `.cargo` ergänzen, damit Bau-Artefakte und Worktrees nicht in den Flatpak-Baucontext gelangen.
 - `cargo check` und `cargo tauri dev` einmal im Container prüfen; danach `stand-k0` auf den Startzustand taggen.
 
 ## Modulplan K0–K7
@@ -177,7 +180,8 @@ Worktrees liegen unter `demo/` und sind in `.gitignore` ausgeschlossen. `--detac
 ### Daten- und Build-Isolation
 
 - `demo.nu run` setzt `XDG_DATA_HOME` auf `$env.HOME/.local/share/lernkarten-demo/<stand>`. Jeder Stand bekommt damit seinen eigenen `lernkarten.json` und greift **nicht** auf die Daten der Teilnehmenden zu.
-- `demo.nu verify` und `demo.nu run` setzen `CARGO_TARGET_DIR` auf `.cargo-target` im Projekt, damit ein Worktree nicht jedes Mal neu kompiliert. Das Verzeichnis ist in `.gitignore` und im Flatpak-Manifest ausgeschlossen.
+- `.cargo/config.toml` legt das Build-Verzeichnis für Hauptstand **und** alle Worktrees auf `.cargo-target/` (Cargo sucht die Datei vom Arbeitsverzeichnis aufwärts, sie gilt also auch für alte Tags unter `demo/`). Bibliotheken werden nur bei Änderungen an `Cargo.lock`, Features, Profil oder Toolchain neu übersetzt; beim Standwechsel baut Cargo nur das Crate `lernkarten` neu. `cargo check` erzeugt nur Metadaten und wärmt den Zwischenspeicher für `cargo tauri dev` nicht vor.
+- `.cargo-target` ist in `.gitignore` ausgeschlossen; `.cargo-target` **und** `.cargo` sind im Flatpak-Manifest ausgeschlossen – sonst würde `cargo build` im Flatpak-Bau nach `.cargo-target` schreiben und `install src-tauri/target/release/…` fände die Binärdatei nicht.
 - Die K7-Daten liegen dagegen unter `~/.var/app/de.metarow.Lernkarten/data/…`; das wird beim Vorführen ausdrücklich gezeigt.
 - Vor dem Flatpak-Bau in K7 werden alle Worktrees mit `nu demo.nu close <stand>` geschlossen.
 

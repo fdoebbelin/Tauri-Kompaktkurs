@@ -1,0 +1,4 @@
+# Gemeinsames Build-Verzeichnis für Hauptstand und alle Demo-Worktrees unter demo/.
+# Cargo sucht diese Datei vom Arbeitsverzeichnis aufwärts; der Pfad gilt relativ zur Projektwurzel.
+[build]
+target-dir = ".cargo-target"

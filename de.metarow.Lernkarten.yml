@@ -29,6 +29,7 @@ modules:
         skip:
           - src-tauri/target
           - .cargo-target
+          - .cargo
           - demo
           - repo
           - build-dir

@@ -100,10 +100,8 @@ def starte [stand: string] {
   let ziel = $"($wurzel)/demo/($kurz)"
   if not ($ziel | path exists) { öffne $stand }
   print $"Starte ($tag) mit eigenem Datenordner aus ($ziel)."
-  with-env {
-    XDG_DATA_HOME: (xdg-basis $kurz),
-    CARGO_TARGET_DIR: $"($wurzel)/.cargo-target"
-  } {
+  # Build-Verzeichnis kommt aus .cargo/config.toml (gemeinsam für alle Stände).
+  with-env { XDG_DATA_HOME: (xdg-basis $kurz) } {
     cd $ziel
     ^cargo tauri dev
   }
@@ -138,10 +136,8 @@ def prüfe [stand: string] {
     }
   }
   print "Statische Prüfung OK; cargo check läuft."
-  with-env { CARGO_TARGET_DIR: $"($wurzel)/.cargo-target" } {
-    cd $ziel
-    ^cargo check --manifest-path src-tauri/Cargo.toml
-  }
+  cd $ziel
+  ^cargo check --manifest-path src-tauri/Cargo.toml
 }
 
 def schließe [stand: string, --force] {
