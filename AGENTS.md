@@ -17,7 +17,7 @@
 
 ## Aktueller Stand
 
-> Zuletzt aktualisiert: 2026-11-27 · Nächster Schritt: K4 – JavaScript im Fenster
+> Zuletzt aktualisiert: 2026-11-27 · Nächster Schritt: K5 – Daten behalten
 
 | Modul | Status | Commit | Tag | Verifikation |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@
 | K1 | erledigt | `768d550` | `stand-k1` | `cargo check` grün, zehn `id`s statisch geprüft |
 | K2 | erledigt | `bced11c` | `stand-k2` | `cargo check` grün, elf `id`s statisch geprüft, CSS-Palette im Fenster geprüft |
 | K3 | erledigt | `9330153` | `stand-k3` | `cargo check` grün, Konsolenausgabe im Fenster geprüft, Fehlerdemo `karten[5].frage` geprüft |
-| K4 | offen | – | – | – |
+| K4 | erledigt | `9d90277` | `stand-k4` | `cargo check` grün, Anlegen/Umdrehen/Weiter und leere Eingabe im Fenster geprüft |
 | K5 | offen | – | – | – |
 | K6 | offen | – | – | – |
 | K7 | offen | – | – | – |
