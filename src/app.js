@@ -1,6 +1,6 @@
 // app.js – was passiert
-// K4: Das Programm spricht das Fenster an. Die Knöpfe reagieren,
-// die Karten erscheinen in der Liste.
+// K5: Die Karten landen über den Programmkern in einer Datei
+// und sind nach dem Neustart wieder da.
 
 // Der Datenbestand: eine Liste, darin Objekte mit den Feldern frage und antwort.
 const karten = [];
@@ -47,7 +47,22 @@ function listeAnzeigen() {
   }
 }
 
-knopfNeu.addEventListener("click", function () {
+// Den Programmkern bitten, die Liste in lernkarten.json zu schreiben.
+async function speichern() {
+  await window.__TAURI__.core.invoke("karten_speichern", { karten: karten });
+  console.log("gespeichert");
+}
+
+// Den Programmkern nach den gespeicherten Karten fragen und sie übernehmen.
+async function laden() {
+  const geladen = await window.__TAURI__.core.invoke("karten_laden");
+  for (const karte of geladen) {
+    karten.push(karte);
+  }
+  listeAnzeigen();
+}
+
+knopfNeu.addEventListener("click", async function () {
   const frage = frageFeld.value;
   const antwort = antwortFeld.value;
 
@@ -62,6 +77,7 @@ knopfNeu.addEventListener("click", function () {
 
   karteAnlegen(frage, antwort);
   listeAnzeigen();
+  await speichern();
 
   frageFeld.value = "";
   antwortFeld.value = "";
@@ -99,4 +115,5 @@ knopfWeiter.addEventListener("click", function () {
   karteAntwort.textContent = "";
 });
 
-listeAnzeigen();
+// Ohne await: Der Start wartet nicht, das Laden passiert nebenbei.
+laden();
