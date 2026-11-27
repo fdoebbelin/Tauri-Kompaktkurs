@@ -17,14 +17,14 @@
 
 ## Aktueller Stand
 
-> Zuletzt aktualisiert: 2026-11-27 · Nächster Schritt: K3 – JavaScript – die Bausteine
+> Zuletzt aktualisiert: 2026-11-27 · Nächster Schritt: K4 – JavaScript im Fenster
 
 | Modul | Status | Commit | Tag | Verifikation |
 |---|---|---|---|---|
 | K0 | erledigt | `d694123` | `stand-k0` | `cargo tauri dev` zeigt das korrekte Fenster |
 | K1 | erledigt | `768d550` | `stand-k1` | `cargo check` grün, zehn `id`s statisch geprüft |
 | K2 | erledigt | `bced11c` | `stand-k2` | `cargo check` grün, elf `id`s statisch geprüft, CSS-Palette im Fenster geprüft |
-| K3 | offen | – | – | – |
+| K3 | erledigt | `9330153` | `stand-k3` | `cargo check` grün, Konsolenausgabe im Fenster geprüft, Fehlerdemo `karten[5].frage` geprüft |
 | K4 | offen | – | – | – |
 | K5 | offen | – | – | – |
 | K6 | offen | – | – | – |
