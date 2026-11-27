@@ -1,13 +1,22 @@
 // app.js – was passiert
-// K3: der Datenbestand und die ersten Funktionen. Alle Ausgaben erscheinen
-// in der Konsole (Rechtsklick ins Fenster → Element untersuchen → Konsole).
+// K4: Das Programm spricht das Fenster an. Die Knöpfe reagieren,
+// die Karten erscheinen in der Liste.
 
 // Der Datenbestand: eine Liste, darin Objekte mit den Feldern frage und antwort.
-// Die Liste startet leer; Karten kommen über karteAnlegen hinein.
 const karten = [];
 
-// Die Nummer der angezeigten Karte. let, weil sie sich ändern wird.
+// Die Nummer der angezeigten Karte. let, weil sie sich bei jedem Klick ändert.
 let aktuelleKarte = 0;
+
+// Die Elemente aus der id-Liste, einmal gegriffen.
+const frageFeld = document.querySelector("#frage-feld");
+const antwortFeld = document.querySelector("#antwort-feld");
+const knopfNeu = document.querySelector("#knopf-neu");
+const karteFrage = document.querySelector("#karte-frage");
+const karteAntwort = document.querySelector("#karte-antwort");
+const knopfUmdrehen = document.querySelector("#knopf-umdrehen");
+const knopfWeiter = document.querySelector("#knopf-weiter");
+const kartenListe = document.querySelector("#karten-liste");
 
 function anzahlKarten() {
   return karten.length;
@@ -19,14 +28,6 @@ function karteAnlegen(frage, antwort) {
   return neueKarte;
 }
 
-function stapelBewerten(anzahl) {
-  if (anzahl > 10) {
-    return "schon ein guter Stapel";
-  } else {
-    return "da geht noch mehr";
-  }
-}
-
 function eingabeLeer(text) {
   if (text.trim() === "") {
     return true;
@@ -35,20 +36,67 @@ function eingabeLeer(text) {
   }
 }
 
-// Probe in der Konsole. In K4 übernimmt das Fenster die Anzeige,
-// dann entfällt dieser Abschnitt.
-console.log("Hallo Konsole");
+// Erst leeren, dann aus den Daten neu aufbauen.
+function listeAnzeigen() {
+  kartenListe.innerHTML = "";
 
-karteAnlegen("Was ist HTML?", "Die Struktur einer Seite");
-karteAnlegen("Was ist CSS?", "Das Aussehen einer Seite");
-
-console.log(anzahlKarten());
-console.log(karten[0].frage);
-
-for (const karte of karten) {
-  console.log(karte.frage + " – " + karte.antwort);
+  for (const karte of karten) {
+    const eintrag = document.createElement("li");
+    eintrag.textContent = karte.frage;
+    kartenListe.appendChild(eintrag);
+  }
 }
 
-console.log(stapelBewerten(anzahlKarten()));
-console.log(eingabeLeer("   "));
-console.log(eingabeLeer("Was ist eine id?"));
+knopfNeu.addEventListener("click", function () {
+  const frage = frageFeld.value;
+  const antwort = antwortFeld.value;
+
+  if (eingabeLeer(frage)) {
+    console.log("Bitte eine Frage eingeben");
+    return;
+  }
+  if (eingabeLeer(antwort)) {
+    console.log("Bitte eine Antwort eingeben");
+    return;
+  }
+
+  karteAnlegen(frage, antwort);
+  listeAnzeigen();
+
+  frageFeld.value = "";
+  antwortFeld.value = "";
+});
+
+knopfUmdrehen.addEventListener("click", function () {
+  if (anzahlKarten() === 0) {
+    console.log("Noch keine Karte da");
+    return;
+  }
+
+  const karte = karten[aktuelleKarte];
+  karteFrage.textContent = karte.frage;
+
+  if (karteAntwort.textContent === "") {
+    karteAntwort.textContent = karte.antwort;
+  } else {
+    karteAntwort.textContent = "";
+  }
+});
+
+knopfWeiter.addEventListener("click", function () {
+  if (anzahlKarten() === 0) {
+    console.log("Noch keine Karte da");
+    return;
+  }
+
+  // Nach der letzten Karte wieder bei der ersten anfangen.
+  aktuelleKarte = aktuelleKarte + 1;
+  if (aktuelleKarte === anzahlKarten()) {
+    aktuelleKarte = 0;
+  }
+
+  karteFrage.textContent = karten[aktuelleKarte].frage;
+  karteAntwort.textContent = "";
+});
+
+listeAnzeigen();

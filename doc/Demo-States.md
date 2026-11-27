@@ -87,7 +87,7 @@ nu demo.nu data reset k5   # alte Datei als .bak sichern und leeren
 | | |
 |---|---|
 | Fokus | `listeAnzeigen()`, die drei Klick-Handler, `.value` gegen `.textContent` |
-| Vorbereitung | `nu demo.nu data seed k4`, dann `nu demo.nu run k4` |
+| Vorbereitung | `nu demo.nu run k4`; Karten werden live angelegt (`data seed` wirkt erst ab K5, weil K4 noch nichts lädt) |
 | Zeigen | Karte anlegen, umdrehen, weiter; Daten und Anzeige gehören zusammen |
 | Fehlerdemo | `listeAnzeigen()` im Anlegen-Handler entfernen; außerdem `document.querySelector("#gibts-nicht")` → `null` |
 | Aufräumen | Handler wiederherstellen, `nu demo.nu close k4` |
