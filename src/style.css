@@ -1,0 +1,89 @@
+body {
+  background-color: #f4f4f4;
+  color: #222222;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  margin: 24px;
+}
+
+#eingabe {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  background-color: #ffffff;
+  border: 2px solid #cccccc;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+input,
+textarea {
+  color: #222222;
+  background-color: #ffffff;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  border: 2px solid #cccccc;
+  border-radius: 6px;
+  padding: 8px 16px;
+}
+
+button {
+  background-color: #2a4d69;
+  color: #ffffff;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #3d6b91;
+}
+
+.knopf-anzeige {
+  background-color: #527657;
+}
+
+#anzeige {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  background-color: #ffffff;
+  border: 2px solid #cccccc;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 24px;
+}
+
+#karte-frage {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#karte-antwort {
+  color: #555555;
+}
+
+#knopf-leiste {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+#karten-liste {
+  max-width: 400px;
+  padding: 0;
+}
+
+#karten-liste li {
+  color: #222222;
+  background-color: #ffffff;
+  border: 2px solid #cccccc;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin: 8px;
+}
