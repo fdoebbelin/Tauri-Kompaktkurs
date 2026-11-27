@@ -77,7 +77,7 @@ nu demo.nu data reset k5   # alte Datei als .bak sichern und leeren
 | | |
 |---|---|
 | Fokus | `const`/`let`, Datentypen, Funktionen, `if`, Liste und Objekt; Ausgaben **nur** in der Konsole |
-| Vorbereitung | `nu demo.nu run k3`, Konsole im Anwendungsfenster öffnen (Rechtsklick → Element untersuchen) |
+| Vorbereitung | `nu demo.nu run k3`, Konsole im Anwendungsfenster öffnen (Rechtsklick → Element untersuchen); kein `data seed` nötig, der Probeabschnitt in `app.js` legt zwei Karten an |
 | Zeigen | `karten[0].frage` in Worte auflösen; `return` gegen `console.log` |
 | Fehlerdemo | `console.log(karten[5].frage)` – erst `undefined`, dann rote Meldung; nur die erste Zeile lesen |
 | Aufräumen | Zeilen entfernen, `nu demo.nu close k3` |

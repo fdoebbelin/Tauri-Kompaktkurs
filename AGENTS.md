@@ -195,6 +195,7 @@ Worktrees liegen unter `demo/` und sind in `.gitignore` ausgeschlossen. `--detac
 
 - **Sprachumfang:** Die Leitfäden K3/K4 verwenden `%`, `||` und `!`, der Anhang „Sprachumfang JavaScript" listet sie nicht. Empfehlung: diese drei Formen minimal ergänzen, statt die Leitfadenbeispiele umzuschreiben.
 - **K3-Startkarten:** Der Leitfaden zeigt drei vorbelegte Karten. Die Referenz startet mit einem leeren `karten`-Array, damit `laden()` in K5 keine Duplikate erzeugt. Beispielkarten kommen über `nu demo.nu data seed` in den Demo-Datenordner.
+- **K3-Probeabschnitt:** Weil `karten` leer startet, legt ein markierter Probeabschnitt am Ende von `app.js` zwei Karten mit `karteAnlegen` an und gibt sie in der Konsole aus – sonst wäre `karten[0].frage` nicht vorführbar. Der Abschnitt entfällt in K4, wenn das Fenster die Anzeige übernimmt; sonst entstünden ab K5 bei jedem Start Duplikate. Zusätzlich zu den Leitfadenfunktionen gibt es `stapelBewerten(anzahl)` (`if`/`return` aus dem Leitfaden) und `eingabeLeer(text)` (`if`/`return` mit `.trim()`), die in K4 beim Abfangen leerer Felder hilft.
 - **K6-Beispiel:** Im Leitfaden steht `await speichern()` in einem nicht-`async`-Klick-Handler. Die Referenz verwendet `async function ()` als Handler; `async`/`await` sind im Anhang ohnehin als Rezept erlaubt.
 - **Anhänge:** „Befehlskarte" und „Sprachumfang JavaScript" haben noch `status: draft`. Sie sollten vor Kursbeginn auf `active` gesetzt und gedruckt werden.
 - **K7 vorab prüfen:** Der Flatpak-Bau wird einmalig auf dem Host durchgezogen, bevor er im Kurs vorgeführt wird.
