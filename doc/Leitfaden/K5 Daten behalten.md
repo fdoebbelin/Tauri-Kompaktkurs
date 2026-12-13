@@ -150,6 +150,9 @@ await speichern();
 > [!warning] Speichern an nur einer Stelle reicht nicht
 > Wird nur nach dem Anlegen gespeichert, gehen gelöschte Karten beim nächsten Start wieder auf. Der Fehler ist beim Ausprobieren harmlos und fällt erst später auf.
 
+> [!warning] Gespeichert werden nur `frage` und `antwort`
+> `struct Karte` in `main.rs` hat genau diese zwei Felder. Alles andere, zum Beispiel `karte.gezeigt` aus [[K3 JavaScript – die Bausteine]], lässt der Programmkern beim Speichern weg, ohne Fehlermeldung. Im Fenster ist das Feld noch da, nach dem Neustart fehlt es. `main.rs` bleibt im Kurs unverändert, zusätzliche Felder sind deshalb nur bis zum Schließen nutzbar.
+
 ## Absichtlicher Fehler: das fehlende `await`
 
 In `laden()` wird das `await` weggelassen:

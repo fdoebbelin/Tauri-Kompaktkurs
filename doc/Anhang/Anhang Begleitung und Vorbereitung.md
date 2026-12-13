@@ -128,7 +128,7 @@ Die Leitfäden beschreiben den Stoff für die Teilnehmenden. Hier steht, woran d
 `style.css` und `app.js` sind leer und bleiben es bis K1 bzw. K3.
 
 > [!warning] Neu laden vorher testen
-> Ob eine Änderung an `index.html` sofort im Fenster erscheint, hängt davon ab, wie der Entwicklungslauf die Dateien beobachtet. **Das vor Kursbeginn an allen drei Geräten testen.**
+> `cargo tauri dev` startet für die drei Frontend-Dateien einen eigenen kleinen Server und lädt das Fenster nach dem Speichern von selbst neu. Unter Windows mit tauri-cli 2.11.4 geprüft: Änderungen an `index.html`, `style.css` und `app.js` erscheinen nach etwa einer Sekunde. Auf den Fedora-Geräten ist das noch nicht bestätigt. **Deshalb vor Kursbeginn an allen drei Geräten testen.**
 >
 > Falls die Änderung nicht von allein erscheint, gilt für den ganzen Kurs die Hausregel: Rechtsklick ins Fenster → **Neu laden**. Diesen Schritt dann von Anfang an als normalen Arbeitsschritt ansagen, nicht als Panne.
 

@@ -371,6 +371,9 @@ console.log(karte);
 
 Das Ändern eines Feldes ist auch bei `const` erlaubt – genau wie bei `push` in einer Liste. Verboten wäre nur, ein **anderes** Objekt hineinzulegen.
 
+> [!note] Für die Kursleitung: `gezeigt` überlebt das Speichern nicht
+> Das neue Feld ist hier nur eine Übung in der Konsole. Der Programmkern kennt allein `frage` und `antwort`. Wird eine Karte mit einem weiteren Feld in [[K5 Daten behalten]] gespeichert, fehlt es nach dem nächsten Start, ohne Fehlermeldung.
+
 ### Verschachtelt lesen
 
 Nur **lesen**, nicht schreiben lassen:
