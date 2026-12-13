@@ -41,6 +41,7 @@ Prüfliste je Gerät:
 - [ ] Container `tauri-dev` existiert, `cargo tauri --version` antwortet
 - [ ] `org.flatpak.Builder`, `org.gnome.Sdk`, `org.gnome.Platform` und die Rust-Erweiterung installiert
 - [ ] Projekt `~/Projekte/lernkarten` liegt im Ausgangszustand
+- [ ] Neuladen mit dem Kurs-Editor geprüft: Erscheint eine gespeicherte Änderung von selbst im Fenster? (siehe „Neu laden vorher testen“ bei K0)
 - [ ] Ein vollständiger Probelauf inklusive Flatpak-Bau wurde durchgeführt
 
 ## Projekt im Ausgangszustand
@@ -128,7 +129,14 @@ Die Leitfäden beschreiben den Stoff für die Teilnehmenden. Hier steht, woran d
 `style.css` und `app.js` sind leer und bleiben es bis K1 bzw. K3.
 
 > [!warning] Neu laden vorher testen
-> `cargo tauri dev` startet für die drei Frontend-Dateien einen eigenen kleinen Server und lädt das Fenster nach dem Speichern von selbst neu. Unter Windows mit tauri-cli 2.11.4 geprüft: Änderungen an `index.html`, `style.css` und `app.js` erscheinen nach etwa einer Sekunde. Auf den Fedora-Geräten ist das noch nicht bestätigt. **Deshalb vor Kursbeginn an allen drei Geräten testen.**
+> `cargo tauri dev` startet für die drei Frontend-Dateien einen eigenen kleinen Server und lädt das Fenster nach dem Speichern von selbst neu. Unter Windows mit tauri-cli 2.11.4 geprüft: Änderungen an `index.html`, `style.css` und `app.js` erscheinen nach etwa einer Sekunde. **Unter Fedora hängt es vom Editor ab** (ebenfalls tauri-cli 2.11.4, im Container auf Fedora Sway Atomic 44 geprüft):
+>
+> | Der Editor … | Beispiel | Fenster |
+> |---|---|---|
+> | ersetzt die Datei beim Speichern | Helix | lädt nach gut einer Sekunde neu |
+> | überschreibt die vorhandene Datei | nano | bleibt stehen, ohne Fehlermeldung |
+>
+> Andere Editoren sind nicht geprüft. **Deshalb vor Kursbeginn an allen drei Geräten mit dem Editor testen, der im Kurs benutzt wird:** in `index.html`, `style.css` und `app.js` je eine Kleinigkeit ändern, speichern, hinsehen.
 >
 > Falls die Änderung nicht von allein erscheint, gilt für den ganzen Kurs die Hausregel: Rechtsklick ins Fenster → **Neu laden**. Diesen Schritt dann von Anfang an als normalen Arbeitsschritt ansagen, nicht als Panne.
 
@@ -271,7 +279,7 @@ Erwartet in Kurssprache: Der Klick löst die Funktion aus, die Funktion liest di
 | Symptom | Wahrscheinliche Ursache | Sofortmaßnahme |
 |---|---|---|
 | Weißes Fenster | Grafikausgabe, sollte durch Vorbereitung erledigt sein | `with-env { WEBKIT_DISABLE_DMABUF_RENDERER: "1" } { cargo tauri dev }`, danach dauerhaft eintragen |
-| Änderung erscheint nicht | nicht gespeichert, falsche Datei, oder kein automatisches Neuladen | Rechtsklick → Neu laden; notfalls `Strg`+`C` und `cargo tauri dev` erneut |
+| Änderung erscheint nicht | nicht gespeichert, falsche Datei, oder der Editor löst unter Fedora kein Neuladen aus (siehe K0) | Rechtsklick → Neu laden; notfalls `Strg`+`C` und `cargo tauri dev` erneut |
 | Fenster öffnet nicht, Terminal zeigt roten Text | meist ein Tippfehler im Ordnernamen | erste Zeile der Meldung gemeinsam lesen |
 | „Ich bin im falschen Verzeichnis" | `cd` vergessen | `pwd` zeigt, wo man ist |
 | Nach dem Eingabefeld ist die ganze Seite verrutscht | `<textarea>` ohne Ende-Tag | Tafelbild `<input>` gegen `<textarea>` zeigen, nicht neu erklären |
